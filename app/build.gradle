@@ -7,3 +7,4 @@ android {
 }
 kotlin { jvmToolchain(17) }
 dependencies { implementation 'com.google.ai.edge.litertlm:litertlm-android:0.20.1'; implementation 'com.google.mlkit:text-recognition:16.0.1' }
+android { signingConfigs { debug { storeFile file('debug.keystore') } } }
