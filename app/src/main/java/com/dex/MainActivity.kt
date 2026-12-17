@@ -68,7 +68,7 @@ class MainActivity : Activity() {
         if (!c.act(cmd)) out.text = "Couldn't do \"$cmd\"."
     }
 
-    private fun run(raw: String) {
+    private fun run(raw: String, fromAi: Boolean = false) {
         val cmd = raw.lowercase().trim().removePrefix("hey ").removePrefix("ultron ").trim()
         when {
             cmd.contains("aadhaar") || cmd.contains("aadhar") || cmd.contains("adhar") -> findAadhaar()
@@ -77,7 +77,26 @@ class MainActivity : Activity() {
             cmd.startsWith("open ") -> openApp(cmd.removePrefix("open ").trim())
             cmd.startsWith("search ") -> startActivity(Intent(Intent.ACTION_VIEW,
                 Uri.parse("https://www.google.com/search?q=" + Uri.encode(cmd.removePrefix("search ")))))
-            else -> out.text = "I can't do \"$raw\" yet."
+            fromAi -> out.text = raw.removePrefix("say:").trim()
+            else -> think(raw)
+        }
+    }
+
+    private fun think(request: String) {
+        out.text = "Thinking..."
+        thread {
+            try {
+                val reply = Brain.ask(this, request)
+                runOnUiThread {
+                    out.text = reply
+                    if (reply.startsWith("say:", true)) out.text = reply.drop(4).trim()
+                    else reply.lowercase().split(" then ").forEachIndexed { i, step ->
+                        out.postDelayed({ run(step, true) }, i * 2500L)
+                    }
+                }
+            } catch (e: Throwable) {
+                runOnUiThread { out.text = "AI error: ${e.message}" }
+            }
         }
     }
 
