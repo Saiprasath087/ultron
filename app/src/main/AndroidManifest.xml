@@ -1,0 +1,23 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+  <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
+  <application android:label="Ultron" android:theme="@android:style/Theme.DeviceDefault">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.ASSIST"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+    </activity>
+    <service android:name=".DexService" android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION">
+      <meta-data android:name="android.voice_interaction" android:resource="@xml/assistant"/>
+      <intent-filter><action android:name="android.service.voice.VoiceInteractionService"/></intent-filter>
+    </service>
+    <service android:name=".DexSessionService" android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION"/>
+    <service android:name=".DexRecognition" android:exported="true">
+      <intent-filter><action android:name="android.speech.RecognitionService"/></intent-filter>
+    </service>
+    <service android:name=".Control" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@xml/control"/>
+    </service>
+  </application>
+</manifest>
